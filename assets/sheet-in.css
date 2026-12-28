@@ -1,0 +1,8 @@
+/* Case study arrives as a sheet dragged up over the homepage. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:sheet-under .75s cubic-bezier(.77,0,.18,1) both}
+::view-transition-new(root){animation:sheet-up .75s cubic-bezier(.77,0,.18,1) both;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.25)}
+@keyframes sheet-up{from{transform:translateY(100%)}}
+@keyframes sheet-under{to{transform:scale(.94);filter:brightness(.7)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

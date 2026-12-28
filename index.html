@@ -134,16 +134,6 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 #bub{position:fixed;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#fff;color:#111;display:none;place-items:center;font-size:13px;font-weight:500;pointer-events:none;z-index:90;transform:scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 8px 30px #0002;text-align:center}
 #bub.on{transform:scale(1)}
 @media(hover:hover) and (pointer:fine){#bub{display:grid}.vw{display:none}}
-/* modal */
-#cs{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;transform:translateY(100%);transition:transform .7s cubic-bezier(.77,0,.18,1);padding:80px var(--pad) 60px}
-#cs.open{transform:none}#cs .x{position:fixed;right:var(--pad);top:20px;z-index:2}
-#cs .in{max-width:1100px;margin:0 auto}
-#cs h2{font-size:clamp(44px,8vw,120px);letter-spacing:-.06em;line-height:.92;font-weight:500;text-transform:uppercase;margin:10px 0 24px}
-#cs .lead{font-size:clamp(20px,2.2vw,30px);color:#555;max-width:40ch;letter-spacing:-.02em;line-height:1.25}
-#cs .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0;border-block:1px solid var(--line);padding:18px 0}
-#cs .meta span{display:block;color:var(--g)}#cs ul{margin:0 0 28px 20px;font-size:19px}#cs li{margin:6px 0}
-#cs .res2{border:1.5px dashed #11111755;border-radius:14px;padding:14px 18px;color:#444;margin-bottom:36px}
-#cs .shots{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:end}
 /* motion */
 .wd{color:var(--g);transition:color .35s}.wd.on{color:var(--ink)}
 .st>*{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
@@ -177,6 +167,8 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 .big{position:relative;top:auto;height:auto}:root{--hp:44px}.cards{padding-top:44px}.arch{margin-top:40px}.pc .pl1{font-size:14px;color:#555;margin-top:4px}
 @media(max-width:460px){header .pill[href="#contact"]{display:none}}
 </style>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="assets/sheet-out.css">
 </head>
 <body>
 <div id="prog"></div>
@@ -193,7 +185,7 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 
 <section class="about pad"><div class="abl"><div class="lab">About</div><img class="abp rv" src="images/portrait.jpg" alt="Anjali Pal"></div>
  <div class="rv"><p><b>I&rsquo;m Anjali Pal, a UX designer who makes complex products easy to use.</b> At Techdome Solutions I design healthcare, marketplace and AI products: multi-role workflows, dashboards and the design systems behind them. I&rsquo;m looking for a UX role in Bangalore or remote.</p>
- <div class="facts st"><div><b>3.5+</b><span>years designing</span></div><div><b>11</b><span>projects</span></div><div><b>10K+</b><span>app downloads</span></div></div></div></section>
+ <div class="facts st"><div><b>3.5+</b><span>years designing</span></div><div><b>12</b><span>projects</span></div><div><b>10K+</b><span>app downloads</span></div></div></div></section>
 
 <span id="projects"></span>
 <section class="sec pad" id="work"><div class="idx mo">01 / Work</div><div class="stk"><h2 class="big"><span>Selected</span><span>Works</span></h2>
@@ -232,29 +224,29 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 <div id="pv" aria-hidden="true"><b></b></div>
 <div id="bub" aria-hidden="true">View</div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="pill" id="lbx">Close</button><img id="lbi" alt=""></div>
-<div id="cs" role="dialog" aria-modal="true" aria-label="Case study"><button class="pill x" id="csx">Close</button><div class="in" id="csin"></div></div>
 
 <script>
 (function(){
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 var CASES=[
-{id:'wizlo',line:'One clinic platform for patients, providers, reviewers and admins',noimg:1,page:'wizlo.html',name:'Wizlo (SmarterEMR)',type:'Healthcare SaaS, web',lead:'An end-to-end clinic and EMR platform, from the first lead to the patient portal, with the design system underneath it.',role:'Led product design',co:'Techdome Solutions, 2025 to now',bul:['Lead intake and Good Faith Estimate review','Encounters, subscriptions and the patient portal','A design system of reusable components']},
-{id:'sfcs',line:'218 site sessions in 30 days, up 137% on the 30 before',page:'sfcs.html',img:1,card:'sfcs-card',name:'SFCS',type:'Film school website and marketing',lead:'The website for School of Film and Cinema Studies, India\u2019s only all-practical, no-classroom film school. I designed and built it, and now run the school\u2019s digital marketing.',role:'Marketing, design and build',co:'SFCS, client work',bul:['A dark, cinematic site with kinetic type and canvas animation','Content the school team edits themselves, without touching code','SEO, and a chat assistant in English, Hindi and Hinglish','Result: 218 sessions from 25 Oct to 23 Nov 2026, up 137% on the previous 30 days (a small sample)']},
-{id:'carabab',line:'Live vehicle bidding built around trust and fairness',page:'car-arbab.html',img:1,name:'Car Arbab',type:'Auction marketplace',lead:'Live salvage-vehicle auctions in the UAE, built around trust in the condition report and fairness in the bidding.',role:'Product designer',co:'Developer Bazaar Technologies',bul:['Browse and filter, then a condition report per vehicle','Real-time bidding','Membership tiers that gate deposits and bid limits']}];
+{id:'sahyatri',card:'b-sahyatri-card',line:'A carpool app designed around trust, for riders and drivers',page:'sahyatri.html',img:1,name:'Sahyatri',type:'Carpool app, concept',lead:'A concept carpool app for rides between Indian cities, designed for riders and drivers in one product.',role:'Product and UI/UX design',co:'Personal project',bul:['92 linked screens in Figma, with a design system','Booking, offering a ride, trip day and SOS flows','Accessibility check and fixes; user testing still to come']},
+{id:'sfcs',line:'218 site sessions in 30 days, up 137% on the 30 before',page:'sfcs.html',img:1,card:'b-sfcs-card',name:'SFCS',type:'Film school website and marketing',lead:'The website for School of Film and Cinema Studies, India\u2019s only all-practical, no-classroom film school. I designed and built it, and now run the school\u2019s digital marketing.',role:'Marketing, design and build',co:'SFCS, client work',bul:['A dark, cinematic site with kinetic type and canvas animation','Content the school team edits themselves, without touching code','SEO, and a chat assistant in English, Hindi and Hinglish','Result: 218 sessions from 25 Oct to 23 Nov 2026, up 137% on the previous 30 days (a small sample)']},
+{id:'carabab',card:'b-carabab-card',r2:'r43',line:'Live vehicle bidding built around trust and fairness',page:'car-arbab.html',img:1,name:'Car Arbab',type:'Auction marketplace',lead:'Live salvage-vehicle auctions in the UAE, built around trust in the condition report and fairness in the bidding.',role:'Product designer',co:'Developer Bazaar Technologies',bul:['Browse and filter, then a condition report per vehicle','Real-time bidding','Membership tiers that gate deposits and bid limits']},
+{id:'wizlo',line:'One clinic platform for patients, providers, reviewers and admins',noimg:1,page:'wizlo.html',name:'Wizlo (SmarterEMR)',type:'Healthcare SaaS, web',lead:'An end-to-end clinic and EMR platform, from the first lead to the patient portal, with the design system underneath it.',role:'Led product design',co:'Techdome Solutions, 2025 to now',bul:['Lead intake and Good Faith Estimate review','Encounters, subscriptions and the patient portal','A design system of reusable components']}];
 function cover(t,cls){return '<div class="slot ty '+cls+'"><b>'+t+'</b></div>'}
 function slot(img,label,cls,extra){return '<div class="slot '+cls+'" data-img="images/'+img+'.jpg" '+(extra||'')+'></div>'}
-$('#cards').innerHTML=CASES.map(function(c,i){return '<a class="pc rv" href="#cs-'+c.id+'" data-i="'+i+'" data-bub="View Work">'+(c.img?slot(c.card||c.id+'-desktop','','r45','data-pos="top"'):cover(c.name.split(' (')[0],'r45'))+'<span class="vw">View Work</span><div class="cap"><b>'+c.name+'</b><span>'+c.type+'</span></div><p class="pl1">'+c.line+'</p></a>'}).join('');
+$('#cards').innerHTML=CASES.map(function(c,i){return '<a class="pc rv" href="'+c.page+'" data-bub="View Work">'+(c.img?slot(c.card||c.id+'-desktop','','r45','data-pos="top"'):cover(c.name.split(' (')[0],'r45'))+'<span class="vw">View Work</span><div class="cap"><b>'+c.name+'</b><span>'+c.type+'</span></div><p class="pl1">'+c.line+'</p></a>'}).join('');
 var P=[['Rise Angle','AI and UGC','A Character Generator, an Avatar Library and AI content-creation workflows for creators.'],['Clear Start Tax','Client portal','A portal for a tax-debt relief company, web plus a companion mobile app: case status, payments, document upload, appointments, tax organizer and a guided dashboard.'],['Kissa X','Streaming','Movies and series with content-first discovery, type-aware detail pages, multi-profile accounts and an honest subscription flow.'],['JayHyzmat','Marketplace','Building supplies for Turkmenistan: browse, compare by price and distance, order to site.'],['DC','Health app','Fitness, diet plans, a nutrition diary and guided meditation, plus FitGenie, an AI assistant that reads a meal photo and returns its nutrition.'],['Ability Amore','iOS dating','A native iOS dating app designed around accessibility, with disability as a first-class compatibility signal.'],['Verified Beauty Providers','Marketplace','The customer side of a verification-first beauty and wellness marketplace, built from a 48-screen Figma system into a live, token-accurate prototype.'],['Mostly Events','Recruitment','A recruitment app built only for the events industry, where one event post staffs a whole crew. Both sides designed solo at Developer Bazaar Technologies.']];
-var PG={'Clear Start Tax': 'clear-start-tax', 'Kissa X': 'kissa-x', 'JayHyzmat': 'jay-hyzmat', 'DC': 'dc', 'Ability Amore': 'ability-amore', 'Verified Beauty Providers': 'verified-beauty-providers', 'Mostly Events': 'mostly-events'},NO={'rise-angle':1,'ability-amore':1,'verified-beauty-providers':1};
-var arch=$('#arch');arch.innerHTML=P.map(function(p,i){var n=(i+4<10?'0':'')+(i+4),sl=p[0].toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<div class="row" data-sl="'+sl+'" data-nm="'+p[0]+'"><button aria-expanded="false" data-bub="Open"><span class="mo n">'+n+'</span><span class="t">'+p[0]+'</span><span class="mo k">'+p[1]+'</span><span class="pl">+</span></button><div class="d">'+(NO[sl]?cover(p[0],'r43'):slot('archive-'+sl,'','r43','data-pos="top"'))+'<div><p>'+p[2]+'</p>'+(PG[p[0]]?'<a class="more" href="'+PG[p[0]]+'.html">View case study &rarr;</a>':'')+'</div></div></div>'}).join('');
+var PG={'Clear Start Tax': 'clear-start-tax', 'Kissa X': 'kissa-x', 'JayHyzmat': 'jay-hyzmat', 'DC': 'dc', 'Ability Amore': 'ability-amore', 'Verified Beauty Providers': 'verified-beauty-providers', 'Mostly Events': 'mostly-events'},NO={'rise-angle':1};
+var arch=$('#arch');arch.innerHTML=P.map(function(p,i){var n=(i+5<10?'0':'')+(i+5),sl=p[0].toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<div class="row" data-sl="'+sl+'" data-nm="'+p[0]+'"><button aria-expanded="false" data-bub="Open"><span class="mo n">'+n+'</span><span class="t">'+p[0]+'</span><span class="mo k">'+p[1]+'</span><span class="pl">+</span></button><div class="d">'+(NO[sl]?cover(p[0],'r43'):slot('b-'+sl+'-43','','r43','data-pos="top"'))+'<div><p>'+p[2]+'</p>'+(PG[p[0]]?'<a class="more" href="'+PG[p[0]]+'.html">View case study &rarr;</a>':'')+'</div></div></div>'}).join('');
 arch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(on));$('.pl',b).textContent=on?'\u2212':'+'});
 var G=[['film-bts-1','On set'],['film-still-1','Script, camera and Gorillapod'],['film-bts-2','Framing the shot'],['film-still-2','Dusk street'],['film-bts-3','Setting the scene']];
 $('#gal').innerHTML=G.map(function(g){return '<div class="slot r169" data-lb="1" data-l="'+g[1]+'" data-img="images/'+g[0]+'.jpg" data-bub="View"></div>'}).join('');
 /* hover preview */
 var pv=$('#pv'),pb=$('b',pv);
 if(FINE&&!RM){var px=0,py=0,tx2=0,ty2=0;addEventListener('mousemove',function(e){tx2=e.clientX;ty2=e.clientY},{passive:true});(function l(){px+=(tx2-px)*.18;py+=(ty2-py)*.18;pv.style.left=px+'px';pv.style.top=py+'px';requestAnimationFrame(l)})();
-arch.addEventListener('mouseover',function(e){var r=e.target.closest('.row');if(!r){pv.classList.remove('on');return}var sl=r.dataset.sl;pb.textContent=r.dataset.nm;pb.style.display='grid';pv.style.backgroundImage='none';if(NO[sl]){pv.classList.add('on');return}var im=new Image();im.onload=function(){pv.style.backgroundImage='url('+im.src+')';pb.style.display='none'};im.src='images/archive-'+sl+'.jpg';pv.classList.add('on')});
+arch.addEventListener('mouseover',function(e){var r=e.target.closest('.row');if(!r){pv.classList.remove('on');return}var sl=r.dataset.sl;pb.textContent=r.dataset.nm;pb.style.display='grid';pv.style.backgroundImage='none';if(NO[sl]){pv.classList.add('on');return}var im=new Image();im.onload=function(){pv.style.backgroundImage='url('+im.src+')';pb.style.display='none'};im.src='images/b-'+sl+'-43.jpg';pv.classList.add('on')});
 arch.addEventListener('mouseleave',function(){pv.classList.remove('on')})}
 /* real images */
 function loadReal(root){$$('.slot[data-img]',root).forEach(function(el){var im=new Image();im.onload=function(){var t=$('.tag',el);if(t)t.remove();im.alt=el.dataset.l||'';if(el.dataset.pos)im.style.objectPosition=el.dataset.pos;el.insertBefore(im,el.firstChild);el.dataset.real=im.src};im.src=el.dataset.img})}
@@ -262,15 +254,10 @@ loadReal(document);
 /* menu */
 var menu=$('#menu'),bg=$('#bg');function om(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',String(!o));bg.setAttribute('aria-expanded',String(o))}
 bg.addEventListener('click',function(){om(true)});$('#mx').addEventListener('click',function(){om(false)});$$('#menu a').forEach(function(a){a.addEventListener('click',function(){om(false)})});
-/* case modal */
-var cs=$('#cs'),csin=$('#csin');
-function openCase(i){var c=CASES[i];csin.innerHTML='<div class="mo" style="color:var(--g)">Case 0'+(i+1)+'</div><h2>'+c.name+'</h2><p class="lead">'+c.lead+'</p><div class="meta"><div><span class="mo">Role</span>'+c.role+'</div><div><span class="mo">Company</span>'+c.co+'</div><div><span class="mo">Type</span>'+c.type+'</div></div><ul>'+c.bul.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>'+(c.page?'<a class="more" href="'+c.page+'">Read the full case study &rarr;</a>':'<p class="lead" style="font-size:17px;margin-bottom:30px">Under NDA, so no public design file.</p>')+(c.img?'<div class="shots">'+slot(c.id+'-desktop','','r169','data-pos="top"')+slot(c.id+'-mobile','','r916','data-pos="top"')+'</div>':cover(c.name.split(' (')[0],'r169'))+'<button class="nx" data-n="'+((i+1)%CASES.length)+'"><span>Next project</span>'+CASES[(i+1)%CASES.length].name+' &rarr;</button>';loadReal(csin);cs.classList.add('open');cs.scrollTop=0;document.body.style.overflow='hidden';$('#csx').focus()}
-function closeCase(){cs.classList.remove('open');document.body.style.overflow=''}
-$('#cards').addEventListener('click',function(e){var a=e.target.closest('.pc');if(!a)return;e.preventDefault();openCase(+a.dataset.i)});$('#csx').addEventListener('click',closeCase);csin.addEventListener('click',function(e){var n=e.target.closest('.nx');if(n)openCase(+n.dataset.n)});
 /* lightbox */
 var lb=$('#lb'),lbi=$('#lbi');document.addEventListener('click',function(e){var s=e.target.closest('.slot[data-lb]');if(s&&s.dataset.real){lbi.src=s.dataset.real;lbi.alt=s.dataset.l||'';lb.classList.add('on')}});
 function cl(){lb.classList.remove('on')}lb.addEventListener('click',cl);$('#lbx').addEventListener('click',cl);
-addEventListener('keydown',function(e){if(e.key==='Escape'){cl();closeCase();om(false)}});
+addEventListener('keydown',function(e){if(e.key==='Escape'){cl();om(false)}});
 /* reveal */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});$$('.rv,.stk,.st').forEach(function(el){io.observe(el)})}else $$('.rv,.stk,.st').forEach(function(el){el.classList.add('in')});
 /* progress */

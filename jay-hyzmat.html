@@ -229,6 +229,9 @@
     .iso__grid{ transform:translate(-50%,-50%) rotateX(46deg) rotateZ(-38deg); }
   }
 </style>
+<style>.case-banner{margin-top:clamp(32px,5vw,64px);width:100%}.case-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;border:1px solid rgba(0,0,0,.08);box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}</style>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="assets/sheet-in.css">
 </head>
 <body>
 
@@ -249,23 +252,7 @@
       <a class="btn line" href="https://www.figma.com/design/eBT51N87QWj9NcaQIbZcOP/JayHyzmat-App-Design?node-id=0-1&p=f&t=5jgFVzOEsqDoZVgS-0" target="_blank" rel="noopener">View in Figma &#8599;</a>
     </div>
 
-    <div class="cover" data-h>
-      <!-- swap for assets/jay-hyzmat/hero-cover.jpg when a composed banner is ready -->
-      <div class="iso">
-        <div class="iso__grid" data-iso>
-          <div class="p"><img src="assets/jay-hyzmat/sign-up.png" alt="Sign up" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/home.png" alt="Home" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/categories.png" alt="Categories" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/sub-categories.png" alt="Sub categories" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/search-results.png" alt="Search results" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/product-detail.png" alt="Product detail" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/cart.png" alt="Cart" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/checkout-address.png" alt="Checkout address" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/order-placed.png" alt="Order placed" loading="lazy"></div>
-          <div class="p"><img src="assets/jay-hyzmat/dashboard.png" alt="Account dashboard" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
+    <div class="case-banner" data-h><img src="images/b-jayhyzmat-hero.jpg" width="1600" height="900" alt="JayHyzmat screens banner"></div>
 
     <dl class="meta" data-h>
       <div><dt>Year</dt><dd>2024</dd></div>
@@ -392,6 +379,7 @@
 
 <button class="toTop" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
 
+<script src="assets/mockups.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
