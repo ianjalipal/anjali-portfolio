@@ -1,0 +1,8 @@
+/* Returning home: the case study sheet slides back down. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){z-index:2;animation:sheet-down .65s cubic-bezier(.77,0,.18,1) both}
+::view-transition-new(root){animation:sheet-back .65s cubic-bezier(.77,0,.18,1) both}
+@keyframes sheet-down{to{transform:translateY(100%)}}
+@keyframes sheet-back{from{transform:scale(.94);filter:brightness(.7)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
