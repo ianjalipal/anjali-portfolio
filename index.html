@@ -117,6 +117,7 @@ header .r{display:flex;gap:10px;align-items:center}
 .mk p{color:#444;font-size:18px;max-width:46ch}
 .flow div{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:19px;letter-spacing:-.02em}.flow div::before{content:counter(f,decimal-leading-zero);counter-increment:f;font:11px var(--m);color:var(--g);padding-top:6px}.flow{counter-reset:f;border-top:1px solid var(--line)}
 .phones{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,80px)}.phones .slot{border-radius:22px}
+#beyond .big{font-size:clamp(46px,12vw,190px)}#beyond .big span+span{margin-left:clamp(16px,14vw,240px)}
 /* resume */
 .res{display:grid;grid-template-columns:1fr 2.1fr;gap:var(--pad);padding:clamp(60px,9vw,120px) var(--pad)}
 .res h3{font-size:15px;font-weight:600}
@@ -172,9 +173,9 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 </head>
 <body>
 <div id="prog"></div>
-<header><a class="w" href="#top">Anjali Pal</a><div class="r"><a class="pill" href="#resume">Resume</a><a class="pill" href="#contact">Hire me</a><button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div></header>
+<header><a class="w" href="#top">Anjali Pal</a><div class="r"><a class="pill" href="assets/resume/Anjali-Pal-Product-Designer.pdf" target="_blank" rel="noopener">Resume</a><a class="pill" href="#contact">Hire me</a><button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div></header>
 <div id="menu" aria-hidden="true"><button class="pill x" id="mx">Close</button>
- <a class="l" href="#work">Design</a><a class="l" href="#events">Events</a><a class="l" href="#beyond">Beyond design</a><a class="l" href="#film">Film</a><a class="l" href="#resume">Education</a><a class="l" href="#contact">Contact</a>
+ <a class="l" href="#work">Design</a><a class="l" href="#beyond">Marketing</a><a class="l" href="#events">Events</a><a class="l" href="#film">Film</a><a class="l" href="#resume">Education</a><a class="l" href="#contact">Contact</a>
  <div class="ft">palanjali0853@gmail.com &nbsp;&middot;&nbsp; Indore, India</div></div>
 
 <main id="top">
@@ -189,24 +190,24 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 
 <span id="projects"></span>
 <section class="sec pad" id="work"><div class="idx mo">01 / Design</div><div class="stk"><h2 class="big"><span>Selected</span><span>Works</span></h2>
- <div class="rv" style="position:relative;z-index:2;padding-top:var(--hp)">
+  <div class="cards" id="cards"></div></div>
+ <div class="arch rv"><h3>More work</h3><div id="arch"></div></div>
+ <div class="rv" style="position:relative;z-index:2;padding-top:clamp(60px,9vw,120px)">
  <div class="job"><span class="mo">Jan 2025 to now</span><div><b>UX Designer II, Techdome Solutions</b><ul><li>Led product design for Wizlo, a healthcare SaaS platform.</li><li>Built and evolved design systems and reusable components.</li><li>Contributed to Polystox, HumanizeAI and Riseangle.</li></ul></div></div>
  <div class="job"><span class="mo">May 2023 to Jan 2025</span><div><b>Junior UX Designer, Developer Bazaar Technologies</b><ul><li>Web and mobile across marketplace, healthcare, fintech, events and e-commerce.</li><li>Requirements to wireframes, prototypes and high-fidelity UI, in Agile teams.</li></ul></div></div>
- </div>
- <div class="cards" id="cards"></div></div>
- <div class="arch rv"><h3>More work</h3><div id="arch"></div></div></section>
+ </div></section>
 
-<section class="sec pad" id="events"><div class="idx mo">02 / Events</div><div class="stk"><h2 class="big"><span>Event</span><span>Work</span></h2>
+<section class="sec pad" id="beyond"><div class="idx mo">02 / Marketing</div><div class="stk"><h2 class="big"><span>Digital</span><span>Marketing</span></h2>
+ <div class="mk"><div class="rv"><p>I designed and built the SFCS website, and now run its digital marketing for the Indore and Ahmedabad campuses: content, ads and lead follow-up.</p></div></div>
+ <div class="phones st"><div class="slot r916" data-img="images/sfcs-reel.jpg"></div><div class="slot r916" data-img="images/sfcs-story.jpg"></div><div class="slot r916" data-img="images/sfcs-carousel.jpg"></div></div></div></section>
+
+
+
+<section class="sec pad" id="events"><div class="idx mo">03 / Events</div><div class="stk"><h2 class="big"><span>Event</span><span>Work</span></h2>
  <div class="two"><div class="rv"><div class="mo" style="color:var(--g)">Where I worked</div><div class="flow" style="margin-top:12px"><div><span>Event Planner, Purple Patch Events<br><small style="font-size:15px;color:#555">Freelance, Indore &middot; Feb to Dec 2022</small></span></div><div><span>Event Coordinator, Ciostik<br><small style="font-size:15px;color:#555">Internship &middot; Feb to Apr 2022</small></span></div><div><span>Internship Trainee, Purple Patch Events<br><small style="font-size:15px;color:#555">Full-time, Indore &middot; Nov 2021 to Feb 2022</small></span></div></div>
   <p style="margin-top:22px;font-size:18px;color:#444">Weddings, birthday parties, corporate events, meetings, conferences and social get-togethers.</p></div>
  <div class="rv"><div class="mo" style="color:var(--g)">What I did</div><div class="flow" style="margin-top:12px"><div><span>RSVP and guests<br><small style="font-size:15px;color:#555">Keeping track of replies and looking after the guest side of each event.</small></span></div><div><span>Planning<br><small style="font-size:15px;color:#555">Planning events and what needed to happen for each one.</small></span></div><div><span>Production and vendors<br><small style="font-size:15px;color:#555">Helping the production team coordinate with vendors, to deliver smooth live experiences.</small></span></div></div>
   <p style="margin-top:22px;font-size:18px;color:#444">It taught me to plan for every person in the flow. Product design is similar: one flow often serves several roles, and it has to work for each of them.</p></div></div></div></section>
-
-<section class="sec pad" id="beyond"><div class="idx mo">03 / Beyond design</div><div class="stk"><h2 class="big"><span>Beyond</span><span>Design</span></h2>
- <div class="mk"><div class="rv"><div class="mo" style="color:var(--g);margin-bottom:10px">Marketing</div><p>I designed and built the SFCS website, and now run its digital marketing for the Indore and Ahmedabad campuses: content, ads and lead follow-up.</p></div></div>
- <div class="phones st"><div class="slot r916" data-img="images/sfcs-reel.jpg"></div><div class="slot r916" data-img="images/sfcs-story.jpg"></div><div class="slot r916" data-img="images/sfcs-carousel.jpg"></div></div></div></section>
-
-
 
 <section class="sec pad" id="film"><div class="idx mo">04 / Film</div><div class="stk"><h2 class="big"><span>Film</span><span>Reel</span></h2>
  <div class="film-top"><a class="reel" href="https://www.instagram.com/raw.clips.anjali/" target="_blank" rel="noopener" data-bub="Play"><div class="slot r169" data-img="images/film-showreel-cover.jpg" data-l="Showreel cover"></div>
