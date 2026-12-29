@@ -5,15 +5,15 @@
 <title>Kissa X — Case Study | Anjali Pal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Kissa X — a movie & series streaming app. Content-first discovery, type-aware detail pages, multi-profile accounts and an honest subscription flow. Product design end to end — UX, UI and the design system. By Anjali Pal.">
+<meta name="description" content="Kissa X — a concept redesign of a mobile streaming app for films and series. UX, UI and design system by Anjali Pal.">
 <meta name="author" content="Anjali Pal">
 <link rel="canonical" href="https://ianjalipal.github.io/anjali-portfolio/kissa-x.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Kissa X — Movie &amp; Series Streaming App (Case Study)">
-<meta property="og:description" content="Designing a content-first streaming app — discovery rails, type-aware detail pages, multi-profile accounts and an honest paywall. By Anjali Pal.">
+<meta property="og:title" content="Kissa X — Streaming App (Case Study)">
+<meta property="og:description" content="Kissa X — a concept redesign of a mobile streaming app for films and series. UX, UI and design system by Anjali Pal.">
 <meta property="og:url" content="https://ianjalipal.github.io/anjali-portfolio/kissa-x.html">
 <meta name="theme-color" content="#FAFAFA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23DC2430'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='800'%20text-anchor='middle'%20fill='%23fff'%3EKX%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23C00005'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='800'%20text-anchor='middle'%20fill='%23fff'%3EKX%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -26,9 +26,9 @@
     --dim:#9AA0AC;
     --line:#ECECEC;
     --line-2:#E2E2E6;
-    --accent:#C21E29;        /* Kissa X red — links, hover, on white */
-    --accent-bright:#E5262E;
-    --accent-soft:#FBEAEB;
+    --accent:#B00005;        /* Kissa X red — links, hover, on white */
+    --accent-bright:#FF5A5F;
+    --accent-soft:#FBE9E9;
     --surface:#F4F4F6;
     --r:32px;
     --r-md:20px;
@@ -47,8 +47,8 @@
   body::before{
     content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
     background:
-      radial-gradient(38% 30% at 88% 4%, rgba(194,30,41,.10), transparent 70%),
-      radial-gradient(34% 30% at 6% 96%, rgba(194,30,41,.07), transparent 70%);
+      radial-gradient(38% 30% at 88% 4%, rgba(192,0,5,.10), transparent 70%),
+      radial-gradient(34% 30% at 6% 96%, rgba(192,0,5,.07), transparent 70%);
   }
   img{ max-width:100%; display:block; }
   a{ color:inherit; text-decoration:none; }
@@ -82,7 +82,7 @@
   }
   .hero .desc{
     font-size:clamp(15px,1.4vw,17px); line-height:1.6;
-    color:var(--grey); max-width:58ch; margin:0 auto clamp(26px,3.4vw,38px);
+    color:var(--grey); max-width:60ch; margin:0 auto clamp(26px,3.4vw,38px);
   }
   .btn{
     font-size:13.5px; font-weight:600; letter-spacing:-.01em;
@@ -94,36 +94,15 @@
   .btn.line:hover{ border-color:var(--accent); color:var(--accent); box-shadow:none; }
   .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
 
-  /* cover */
+  /* cover — browser-chrome framed screenshot */
   .cover{ margin-top:clamp(40px,6vw,72px); }
-  .cover figure{ margin:0; border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow); }
-  .cover img{ width:100%; height:auto; aspect-ratio:1421/901; object-fit:cover; display:block; }
-  .iso{
-    position:relative; border-radius:var(--r-md); overflow:hidden; aspect-ratio:1421/901;
-    background:radial-gradient(120% 130% at 30% -10%, rgba(194,30,41,.14), transparent 55%), var(--surface);
-    border:1px solid var(--line); box-shadow:var(--shadow-lg); perspective:1600px; perspective-origin:50% 38%;
+  .browser{
+    border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-lg); background:#fff;
   }
-  .iso__grid{
-    position:absolute; left:50%; top:52%; transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-42deg);
-    display:grid; grid-template-columns:repeat(5,150px); gap:18px; width:max-content; will-change:transform;
-  }
-  .iso.tight .iso__grid{ grid-template-columns:repeat(4,150px); }
-  .iso__grid .p{ border-radius:var(--r-sm); overflow:hidden; border:1px solid var(--line-2); box-shadow:0 22px 44px -22px rgba(22,24,31,.28); background:#fff; height:150px; transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s; }
-  .iso__grid .p img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
-  .iso__grid .p:hover{ transform:translateZ(60px) scale(1.04); box-shadow:0 34px 64px -18px rgba(22,24,31,.4), 0 0 0 1px rgba(194,30,41,.55); z-index:3; }
-  .iso::after{ content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 85% at 50% 45%, transparent 45%, rgba(244,244,246,.55) 94%); }
-  /* below ~820px the 3D grid collapses; show a flat grid of full portrait screens instead */
-  @media (max-width:820px){
-    .iso{ aspect-ratio:auto; perspective:none; background:none; border:0; box-shadow:none; overflow:visible; }
-    .iso::after{ display:none; }
-    .iso__grid{ position:static; transform:none; width:auto; grid-template-columns:repeat(3,1fr); gap:10px; }
-    .iso.tight .iso__grid{ grid-template-columns:repeat(3,1fr); }
-    .iso__grid .p{ height:auto; aspect-ratio:41/86; box-shadow:var(--shadow); }
-    .iso__grid .p img{ height:100%; object-position:top center; }
-  }
-  @media (max-width:460px){
-    .iso__grid, .iso.tight .iso__grid{ grid-template-columns:repeat(2,1fr); }
-  }
+  .browser .chrome{ display:flex; align-items:center; gap:6px; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--line); }
+  .browser .chrome i{ width:10px; height:10px; border-radius:50%; background:var(--line-2); }
+  .browser .shotwrap{ aspect-ratio:16/10; overflow:hidden; }
+  .browser img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
 
   /* meta */
   .meta{ display:flex; flex-wrap:wrap; gap:24px 40px; justify-content:space-between; margin-top:clamp(40px,6vw,64px); }
@@ -138,7 +117,6 @@
   .sec{ display:grid; grid-template-columns:260px minmax(0,640px); justify-content:space-between; gap:40px; }
   @media (max-width:960px){ .sec{ grid-template-columns:1fr; gap:16px; } }
   .slabel{ font-weight:800; font-size:clamp(19px,2.2vw,24px); line-height:1.15; letter-spacing:-.03em; color:var(--ink); margin:0; }
-  .slabel .arw{ color:var(--accent); font-weight:700; margin-right:2px; }
   .sbody p{ font-size:clamp(15px,1.4vw,17px); line-height:1.62; color:var(--grey); }
   .sbody p + p{ margin-top:1.2em; }
   .sbody .result{ list-style:none; margin:1.5em 0 0; padding:0; }
@@ -146,72 +124,24 @@
   .sbody .result li::before{ content:"—"; position:absolute; left:0; color:var(--accent); }
   .sbody .result li b{ color:var(--ink); font-weight:700; }
 
-  /* section image */
-  .shot{ margin-top:clamp(36px,5vw,64px); border-radius:var(--r-md); overflow:hidden; }
-  .shot img{ width:100%; border-radius:var(--r-md); }
-  .shot.stack{ display:grid; gap:clamp(18px,3vw,32px); border-radius:0; overflow:visible; }
+  /* section image — plain rounded full-page shot (these are full scrolling pages, not single viewports) */
+  .shot{ margin-top:clamp(36px,5vw,64px); border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); }
+  .shot img{ width:100%; display:block; }
+  .shot.stack{ display:grid; gap:clamp(18px,3vw,32px); border-radius:0; overflow:visible; border:0; box-shadow:none; }
+  .shot.stack .shot-inner{ border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); }
 
   .fcard{
     position:relative; overflow:hidden; border-radius:var(--r-md); padding:clamp(28px,5vw,56px);
-    min-height:clamp(300px,38vw,440px); display:flex; flex-direction:column; justify-content:space-between;
-    background:linear-gradient(135deg,#3D0A0F,#8A1620 62%,#C21E29);
+    min-height:clamp(280px,32vw,380px); display:flex; flex-direction:column; justify-content:space-between;
+    background:linear-gradient(135deg,#2A0D0F,#5C0A0D 55%,#B00005);
   }
   .fcard .kick{ font-size:12px; font-weight:600; color:rgba(255,255,255,.75); position:relative; z-index:2; }
-  .fcard h3{ font-weight:800; font-size:clamp(22px,3vw,34px); line-height:1.1; letter-spacing:-.03em; color:#fff; max-width:18ch; margin:0; position:relative; z-index:2; }
+  .fcard h3{ font-weight:800; font-size:clamp(22px,3vw,34px); line-height:1.1; letter-spacing:-.03em; color:#fff; max-width:23ch; margin:0; position:relative; z-index:2; }
   .fcard .foot{ font-size:12px; font-weight:600; color:rgba(255,255,255,.9); position:relative; z-index:2; }
-  .fcard .drop{ position:absolute; right:clamp(-56px,-5vw,-16px); bottom:clamp(-46px,-5vw,-8px); display:flex; z-index:1; filter:drop-shadow(0 40px 60px rgba(0,0,0,.45)); }
-  .fcard .drop .p{ width:clamp(120px,17vw,170px); border-radius:20px; border:6px solid #fff; overflow:hidden; background:#fff; transition:transform .4s cubic-bezier(.2,.7,.3,1); }
-  .fcard .drop .p:first-child{ transform:rotate(-8deg) translateY(14px); }
-  .fcard .drop .p:last-child{ transform:rotate(6deg); margin-left:-38px; }
-  .fcard:hover .drop .p:first-child{ transform:rotate(-8deg) translateY(2px); }
-  .fcard:hover .drop .p:last-child{ transform:rotate(6deg) translateY(-10px); }
-  .fcard .drop .p img{ width:100%; }
 
-  .collage{ display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:clamp(150px,20vw,200px); gap:8px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:12px; box-shadow:var(--shadow); }
-  .collage img{ width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:var(--r-sm); transition:object-position 1.4s cubic-bezier(.33,.02,.29,1), filter .3s; }
-  .collage img:hover{ object-position:bottom center; filter:brightness(1.05); }
-  .collage .cell{ border-radius:var(--r-sm); background:linear-gradient(135deg,#8A1620,#C21E29); display:grid; place-items:center; text-align:center; padding:14px; color:#fff; font-weight:700; font-size:clamp(13px,1.5vw,15px); line-height:1.2; letter-spacing:-.01em; }
-  @media (max-width:640px){ .collage{ grid-template-columns:1fr 1fr; } }
-
-  /* sticky-note aside — reference-style commentary */
-  .note{
-    position:relative; display:inline-block; max-width:230px; background:var(--accent-soft);
-    border-radius:6px; padding:16px 18px 15px; margin:clamp(20px,3vw,32px) 0 0;
-    font-family:var(--hand); font-size:16px; line-height:1.35; color:#5A1015;
-    transform:rotate(-2.5deg); box-shadow:var(--shadow);
-  }
-  .note::before{ content:"📎"; position:absolute; top:-13px; left:16px; font-size:19px; transform:rotate(20deg); }
-
-  /* problem / solution twin circles */
-  .venn{ display:flex; justify-content:center; align-items:center; margin-top:clamp(28px,4vw,44px); flex-wrap:wrap; gap:0; }
-  .venn .circle{
-    width:min(280px,72vw); aspect-ratio:1; border-radius:50%; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; text-align:center; padding:clamp(20px,4vw,34px) clamp(30px,6vw,46px); box-shadow:var(--shadow-lg); position:relative;
-  }
-  .venn .problem{ background:radial-gradient(circle at 32% 30%, #fff, var(--surface) 88%); margin-right:min(-24px,-4vw); z-index:1; padding-right:clamp(40px,8vw,60px); }
-  .venn .solution{ background:radial-gradient(circle at 68% 30%, #fff, var(--accent-soft) 88%); z-index:2; padding-left:clamp(40px,8vw,60px); }
-  .venn .circle b{ font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
-  .venn .circle p{ font-size:13.5px; line-height:1.5; color:var(--grey); }
-  @media (max-width:560px){ .venn{ flex-direction:column; gap:16px; } .venn .problem{ margin-right:0; padding-right:clamp(20px,4vw,34px); } .venn .solution{ padding-left:clamp(20px,4vw,34px); } }
-
-  /* annotated screen — callouts either side of a centred phone */
-  .annotate{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:clamp(16px,3vw,32px); margin-top:clamp(36px,5vw,56px); }
-  .annotate .col{ display:flex; flex-direction:column; justify-content:space-around; height:100%; min-height:280px; gap:18px; }
-  .annotate .col.l{ align-items:flex-end; text-align:right; }
-  .annotate .col.r{ align-items:flex-start; text-align:left; }
-  .annotate .lbl{ font-size:12.5px; font-weight:600; color:var(--ink); position:relative; max-width:150px; padding:0 22px; }
-  .annotate .col.l .lbl::after{ content:""; position:absolute; right:0; top:50%; width:16px; height:1px; background:var(--accent); }
-  .annotate .col.r .lbl::after{ content:""; position:absolute; left:0; top:50%; width:16px; height:1px; background:var(--accent); }
-  .annotate .phone{ width:clamp(160px,26vw,220px); border-radius:26px; overflow:hidden; border:7px solid #17181C; box-shadow:var(--shadow-lg); }
-  .annotate .phone img{ width:100%; }
-  @media (max-width:700px){
-    .annotate{ grid-template-columns:1fr; justify-items:center; text-align:center; }
-    .annotate .col{ flex-direction:row; flex-wrap:wrap; justify-content:center; min-height:0; height:auto; }
-    .annotate .col.l, .annotate .col.r{ align-items:center; text-align:center; }
-    .annotate .lbl{ max-width:120px; padding:0; }
-    .annotate .col .lbl::after{ display:none; }
-    .annotate .phone{ order:-1; }
-  }
+  .collage{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:12px; box-shadow:var(--shadow); }
+  .collage img{ width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:var(--r-sm); aspect-ratio:3/4; }
+  @media (max-width:640px){ .collage{ grid-template-columns:1fr; } }
 
   /* marquee + works */
   .marquee{ display:block; margin-top:clamp(72px,11vw,132px); overflow:hidden; padding:clamp(22px,4vw,36px) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -224,7 +154,6 @@
   .works{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2vw,20px); margin-top:clamp(36px,6vw,56px); }
   @media (max-width:720px){ .works{ grid-template-columns:1fr; } }
   .work{ position:relative; overflow:hidden; border-radius:var(--r-md); border:1px solid var(--line); aspect-ratio:16/10; display:flex; align-items:flex-end; padding:24px; background:var(--card); box-shadow:var(--shadow); transition:transform .22s ease, box-shadow .22s ease; }
-  .work.vbp{ background:linear-gradient(160deg,#FBF6F9,#fff); }
   .work:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
   .work .wt{ font-weight:800; font-size:clamp(16px,2vw,21px); letter-spacing:-.02em; color:var(--ink); }
   .work .wk{ font-size:12px; font-weight:600; color:var(--dim); display:block; margin-top:4px; }
@@ -260,8 +189,15 @@
     .mq{ animation:none; }
     .nav,[data-h]{ animation:none; }
     .toTop,.work,.btn,.pill{ transition:none; }
-    .iso__grid{ transform:translate(-50%,-50%) rotateX(46deg) rotateZ(-38deg); }
   }
+  .cover img.full{ width:100%; height:auto; border-radius:var(--r-md); box-shadow:var(--shadow-lg); }
+  .phonerow{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2vw,24px); margin-top:clamp(36px,5vw,64px); }
+  .phonerow.three{ grid-template-columns:repeat(3,1fr); max-width:860px; margin-left:auto; margin-right:auto; }
+  .phonerow figure{ margin:0; }
+  .phonerow img{ width:100%; height:auto; aspect-ratio:390/844; border-radius:9%/4.2%; border:1px solid var(--line-2); box-shadow:var(--shadow); background:#fff; }
+  .phonerow figcaption{ margin-top:12px; font-size:12.5px; font-weight:600; color:var(--grey); text-align:center; }
+  @media (max-width:720px){ .phonerow,.phonerow.three{ grid-template-columns:repeat(2,1fr); } }
+  .logo{ width:96px; height:96px; margin:0 auto 18px; }
 </style>
 <style>.case-banner{margin-top:clamp(32px,5vw,64px);width:100%}.case-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;border:1px solid rgba(0,0,0,.08);box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}</style>
 <style>@view-transition{navigation:auto}</style>
@@ -278,136 +214,141 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="eyebrow" data-h>Case study</div>
+    <div class="eyebrow" data-h>Concept case study</div>
     <h1 class="title" data-h>Kissa X</h1>
-    <p class="desc" data-h>A movie &amp; series streaming app — discover, watch and manage a subscription, all from one home screen. I designed the product end to end: <strong>UX, UI and the design system</strong>.</p>
+    <p class="desc" data-h>A redesign of a mobile streaming app for films and series, with clearer paths to watching and honest subscription screens: <strong>UX, UI and the design system</strong>.</p>
     <div class="actions" data-h>
       <a class="btn" href="#design">See the screens &darr;</a>
-      <a class="btn line" href="https://www.figma.com/design/JNMRmTTI2trIjyIziUjFTE/Kissa-X?node-id=0-1&p=f&t=t906saUcQERDAyi8-0" target="_blank" rel="noopener">View in Figma &#8599;</a>
+      <a class="btn line" href="https://www.figma.com/proto/SADn8MtS6lalDJ2dPK0J8A?node-id=6019-1594&amp;starting-point-node-id=6019-1594" target="_blank" rel="noopener">Try the prototype &#8599;</a>
     </div>
-
-    <div class="case-banner" data-h><img src="images/b-kissa-x-hero.jpg" width="1600" height="900" alt="Kissa X screens banner"></div>
+    <div class="case-banner" data-h><img src="images/b-kissa-x-hero.jpg" width="1600" height="900" alt="Kissa X streaming app case study, with the home, film, series and downloads screens"></div>
 
     <dl class="meta" data-h>
-      <div><dt>Year</dt><dd>2024</dd></div>
-      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Role</dt><dd>Product and UI/UX design</dd></div>
       <div><dt>Scope</dt><dd>UX · UI · Design system</dd></div>
-      <div><dt>Category</dt><dd>Streaming · Mobile</dd></div>    </dl>
+      <div><dt>Category</dt><dd>Streaming · Mobile</dd></div>
+    </dl>
   </header>
 
   <section id="scope">
     <div class="sec">
-      <h2 class="slabel reveal"><span class="arw">&rarr;</span> Project Scope</h2>
+      <h2 class="slabel reveal">Project Scope</h2>
       <div class="sbody reveal">
-        <p>Design Kissa X end to end — a mobile movie and series streaming app spanning onboarding, discovery, playback context, subscription and account management. The build covers sign-up and verification, a content-first home, search and filtering, type-aware detail pages for films and series, a watchlist, multi-profile accounts and the subscription paywall.</p>
-        <p><em>A note on context:</em> this is a self-directed redesign, not a shipped or client product — I used it to practice discovery-heavy IA and a subscription flow end to end, from research through a full design system.</p>
-        <p>My role spanned the whole product: <strong>UX</strong> — information architecture, flows and every validation state; <strong>UI</strong> — every high-fidelity screen; and the <strong>design system</strong> — a dark, poster-forward visual language built to let the content lead.</p>
+<p>Kissa X is a concept for a mobile app that streams films and series. This is a redesign: it keeps the red on near-black look and reworks the layouts, the paths and the states that were missing.</p>
+<p>I designed the flows, wireframes, identity, design system and screens in Figma: <strong>52 linked screens</strong>, including empty, offline and error states.</p>
       </div>
     </div>
   </section>
-
   <section id="problem">
     <div class="sec">
-      <h2 class="slabel reveal"><span class="arw">&rarr;</span> Problem Statement</h2>
+      <h2 class="slabel reveal">The Problem</h2>
       <div class="sbody reveal">
-        <p>Streaming apps live or die on discovery. With a growing catalogue, a viewer needs to find something to watch in seconds, not scroll for ten minutes across every title. Films and series also carry different context — a film needs a runtime and a certificate, a series needs which episode you're on — but most catalogues flatten both into the same card.</p>
-        <p>And a subscription product needs a paywall that converts without feeling like a wall: clear pricing, a visible choice between monthly and yearly, and a plain reason to say yes. <strong>Goal: content-first discovery that tells film and series apart, and a subscription flow honest enough to convert.</strong></p>
-        <div class="note reveal">Two very different jobs — find something to watch, and say yes to paying for it. Kissa X had to nail both.</div>
+<p>The first version looked the part but left gaps. Several paths stopped short, states such as offline, no results and failed payment were missing, and the same content repeated down the home screen.</p>
       </div>
     </div>
-    <div class="shot reveal">
-      <div class="venn">
-        <div class="circle problem">
-          <b>Problem</b>
-          <p>A growing catalogue with no fast way to decide what to watch, and film/series treated the same on every card.</p>
-        </div>
-        <div class="circle solution">
-          <b>Solution</b>
-          <p>Curated home rails, type-aware detail pages, and a paywall with visible pricing and a clear reason to subscribe.</p>
-        </div>
-      </div>
+    <div class="phonerow ">
+      <figure class="reveal"><img src="assets/kissa-x/kx-old-home.jpg" width="780" height="1691" loading="lazy" alt="Previous home screen with repeated lists"><figcaption>Before: one list after another</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-home.jpg" width="780" height="1691" loading="lazy" alt="Redesigned home screen with a featured film and resume cards"><figcaption>After: resume and ranking up front</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-old-pass.jpg" width="780" height="1691" loading="lazy" alt="Previous subscription screen"><figcaption>Before: two plans and a button</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-pass.jpg" width="780" height="1691" loading="lazy" alt="Redesigned subscription screen with renewal terms"><figcaption>After: renewal terms before paying</figcaption></figure>
     </div>
   </section>
-
-  <section id="research">
+  <section id="assumptions">
     <div class="sec">
-      <h2 class="slabel reveal"><span class="arw">&rarr;</span> Research &amp; Ideation</h2>
+      <h2 class="slabel reveal">What I Assumed</h2>
       <div class="sbody reveal">
-        <p>I benchmarked Netflix, Prime Video and Disney+ to see how they structure discovery and pricing, then mapped Kissa X's own catalogue against it. Three decisions followed.</p>
-        <p><strong>Rails over search</strong> — Continue Watching, Trending Now, Upcoming Releases and Most Popular Series surface relevant titles before a viewer has to type anything. <strong>Detail pages branch by type</strong> — a film shows runtime, genre and certificate; a series shows a "More Episodes" rail with its own thumbnails and progress. And <strong>profiles are first-class</strong>, not a settings toggle — adding a profile sits right next to sign-up, the way a household actually shares one subscription.</p>
-        <div class="note reveal">The home screen carries the whole discovery strategy. Every label below earns its place on the first scroll.</div>
-      </div>
-    </div>
-    <div class="shot reveal">
-      <div class="annotate">
-        <div class="col l">
-          <div class="lbl">Featured title leads with genre and where you left off</div>
-          <div class="lbl">Continue Watching keeps unfinished titles one tap away</div>
-        </div>
-        <div class="phone"><img src="assets/kissa-x/home-annotated.jpg" alt="Kissa X home screen, annotated" loading="lazy"></div>
-        <div class="col r">
-          <div class="lbl">Resume playback straight from the hero banner</div>
-          <div class="lbl">Tap any card to jump back in — no menu required</div>
-        </div>
-      </div>
-    </div>
-    <div class="shot reveal">
-      <div class="fcard">
-        <span class="kick">The core decision</span>
-        <h3>Rails first, search second — the way people actually decide what to watch.</h3>
-        <span class="foot">5 curated home rails &nbsp;&middot;&nbsp; type-aware film / series detail pages</span>
-        <div class="drop">
-          <div class="p"><img src="assets/kissa-x/home.jpg" alt="Home rails" loading="lazy"></div>
-          <div class="p"><img src="assets/kissa-x/movie-detail.jpg" alt="Movie detail" loading="lazy"></div>
-        </div>
+<p><em>No user research has been carried out yet.</em> These needs are assumptions to be tested, not findings.</p>
+<ul class="result"><li><b>Viewers</b> want to get back to what they were watching, and find something new without a long scroll.</li><li><b>Households</b> share one plan, need separate profiles and a safe space for children.</li><li><b>Subscribers</b> want to know the price, renewal date and how to cancel before paying.</li></ul>
       </div>
     </div>
   </section>
-
+  <section id="process">
+    <div class="sec">
+      <h2 class="slabel reveal">Process</h2>
+      <div class="sbody reveal">
+<ul class="result"><li><b>Structure.</b> Information architecture, eight user flows, states and edge cases.</li><li><b>Wireframes.</b> Low-fidelity screens to settle layout and missing paths.</li><li><b>Identity and system.</b> Logo, colour variables, type, icons and components.</li><li><b>UI and prototype.</b> 52 linked screens in the same red on near-black.</li></ul>
+      </div>
+    </div>
+  </section>
   <section id="design">
     <div class="sec">
-      <h2 class="slabel reveal"><span class="arw">&rarr;</span> Design &amp; Results</h2>
+      <h2 class="slabel reveal">Finding and Watching</h2>
       <div class="sbody reveal">
-        <p>Every home rail groups titles by intent rather than genre alone — <em>Continue Watching, Trending Now, Upcoming Releases, Most Popular Series</em> and <em>Discover More</em> — so the first screen does most of the recommending. Search adds category chips (Web Series, Film, Hollywood, Originals) over a Popular Search and Trending Movies rail, for the visits that start with a specific title in mind.</p>
-        <p>The subscription screen puts <strong>Monthly against Yearly</strong> side by side with the saving obvious, backed by a plain checklist of what Premium unlocks — nothing to hunt for in fine print. Adding a household profile is a tap away from sign-up, each with its own avatar and watch history, and the watchlist screen separates Continue Watching, Recently Watched and saved trailers so a return visit picks up exactly where it left off.</p>
-        <ul class="result reveal">
-          <li><b>Full product designed end to end</b> — UX, UI and the design system.</li>
-          <li><b>Content-first home</b> with 5 curated rails, ahead of search.</li>
-          <li><b>Type-aware detail pages</b> — films carry runtime and certificate, series carry a dedicated episodes rail.</li>
-          <li><b>Multi-profile account model</b>, each with its own avatar, watchlist and viewing history.</li>
-          <li><b>40+ screens</b> across onboarding, auth, discovery, detail, subscription, profile and support.</li>
-        </ul>
+<p>Resume is the largest action on a title page, and the download size is shown before you tap.</p>
       </div>
     </div>
-
-    <div class="shot stack">
-      <div class="collage reveal">
-        <img src="assets/kissa-x/home.jpg" alt="Home" loading="lazy">
-        <img src="assets/kissa-x/movie-detail.jpg" alt="Movie detail" loading="lazy">
-        <img src="assets/kissa-x/search.jpg" alt="Search" loading="lazy">
-        <img src="assets/kissa-x/watchlist.jpg" alt="Watch list" loading="lazy">
-        <div class="cell">One design system,<br>every rail</div>
-        <img src="assets/kissa-x/add-profile.jpg" alt="Add profile" loading="lazy">
+    <div class="phonerow ">
+      <figure class="reveal"><img src="assets/kissa-x/kx-search.jpg" width="780" height="1691" loading="lazy" alt="Search with filters and popular titles"><figcaption>Search with filters</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-detail.jpg" width="780" height="1691" loading="lazy" alt="Film page with a large Resume button"><figcaption>Resume comes first</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-resume.jpg" width="780" height="1691" loading="lazy" alt="Series page with episode progress"><figcaption>Episodes show progress</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-downloads.jpg" width="780" height="1691" loading="lazy" alt="Downloads with size, status and expiry"><figcaption>Size, status and expiry</figcaption></figure>
+    </div>
+  </section>
+  <section id="states">
+    <div class="sec">
+      <h2 class="slabel reveal">Profiles and When Things Go Wrong</h2>
+      <div class="sbody reveal">
+<p>Each problem screen says what happened and offers the next step.</p>
       </div>
-      <div class="reveal"><img src="assets/kissa-x/subscription.jpg" alt="Kissa X subscription — Monthly vs Yearly Premium Pass" loading="lazy" style="width:280px;margin:0 auto;border-radius:var(--r-md);border:1px solid var(--line)"></div>
+    </div>
+    <div class="phonerow ">
+      <figure class="reveal"><img src="assets/kissa-x/kx-profiles.jpg" width="780" height="1691" loading="lazy" alt="Choosing a profile, including a kids profile"><figcaption>Profiles, with one for kids</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-offline.jpg" width="780" height="1691" loading="lazy" alt="Offline screen leading to downloads"><figcaption>Offline still leads somewhere</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-no-results.jpg" width="780" height="1691" loading="lazy" alt="No search results with a way to clear filters"><figcaption>No results, with a way out</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-payment-failed.jpg" width="780" height="1691" loading="lazy" alt="Payment failed screen"><figcaption>No charge, and it says so</figcaption></figure>
+    </div>
+  </section>
+  <section id="payment">
+    <div class="sec">
+      <h2 class="slabel reveal">Paying and Cancelling</h2>
+      <div class="sbody reveal">
+<p>The plan, price and renewal date are stated along the way. Cancelling takes two taps from My Premium Pass.</p>
+      </div>
+    </div>
+    <div class="phonerow ">
+      <figure class="reveal"><img src="assets/kissa-x/kx-pass.jpg" width="780" height="1691" loading="lazy" alt="Choosing a yearly or monthly plan"><figcaption>Choose a plan</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-success.jpg" width="780" height="1691" loading="lazy" alt="Payment confirmation with renewal date"><figcaption>Confirmed, with renewal date</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-plan.jpg" width="780" height="1691" loading="lazy" alt="Managing the current plan"><figcaption>Manage the plan</figcaption></figure>
+      <figure class="reveal"><img src="assets/kissa-x/kx-cancel.jpg" width="780" height="1691" loading="lazy" alt="Cancel confirmation"><figcaption>What you keep if you cancel</figcaption></figure>
+    </div>
+  </section>
+  <section id="accessibility">
+    <div class="sec">
+      <h2 class="slabel reveal">Accessibility</h2>
+      <div class="sbody reveal">
+<ul class="result"><li><b>Contrast.</b> The brand red on near-black is only 3.07:1, so small red text uses a lighter red, #FF5A5F.</li><li><b>Not by colour alone.</b> Selected chips, plans and tabs also change shape or gain a marker.</li><li><b>Tap targets.</b> Main buttons are 56px high. Chips at 36px still need a larger touch area in code.</li></ul>
+<p>Not yet checked: screen reader labels, reading order and larger system text.</p>
+      </div>
+    </div>
+  </section>
+  <section id="next">
+    <div class="sec">
+      <h2 class="slabel reveal">What Comes Next</h2>
+      <div class="sbody reveal">
+<p><strong>Still undecided:</strong> whether the yearly plan should be preselected, how long a download stays before it expires, and parental controls beyond the kids profile.</p>
+<p><strong>To test:</strong></p>
+<ul class="result"><li>Can someone resume a show in one tap?</li><li>Do people understand the renewal terms before paying?</li><li>Can they find their downloads while offline?</li></ul>
+<p>These have not been tested yet, so there are no results to report.</p>
+      </div>
     </div>
   </section>
 
 </div>
 
-<a class="marquee" href="jay-hyzmat.html" aria-label="More works">
+<a class="marquee" href="index.html#work" aria-label="More works">
   <div class="mq"><span>More Works</span><span class="o">More Works</span><span>More Works</span><span class="o">More Works</span></div>
 </a>
 
 <div class="wrap">
   <div class="works">
-    <a class="work" href="jay-hyzmat.html">
+    <a class="work" href="sahyatri.html">
       <span class="arw">&#8599;</span>
-      <span><span class="wt">JayHyzmat</span><span class="wk">Building-Materials Marketplace</span></span>
+      <span><span class="wt">Sahyatri</span><span class="wk">Carpool App</span></span>
     </a>
-    <a class="work" href="mostly-events.html">
+    <a class="work" href="sfcs.html">
       <span class="arw">&#8599;</span>
-      <span><span class="wt">Mostly Events</span><span class="wk">Two-Sided Recruitment App</span></span>
+      <span><span class="wt">SFCS</span><span class="wk">Film School Website</span></span>
     </a>
   </div>
 </div>
@@ -419,13 +360,12 @@
       <a href="mailto:palanjali0853@gmail.com">palanjali0853@gmail.com</a>
       <a href="https://linkedin.com/in/anjali-paal" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <p class="foot-fine">Kissa X — a concept movie &amp; series streaming app. Screens shown are exported from the design file.</p>
+    <p class="foot-fine">Kissa X — a concept project. Prices, dates, titles and account details on the screens are sample data. Film and series artwork belongs to its respective studios and is used for illustration only.</p>
   </div>
 </footer>
 
 <button class="toTop" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
 
-<script src="assets/mockups.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -452,32 +392,12 @@
         if (el.getBoundingClientRect().top < innerHeight * 0.92) gsap.set(el, { opacity: 1, y: 0 });
       });
 
-      if (innerWidth > 820) {
-        gsap.utils.toArray("[data-iso]").forEach(function (g) {
-          gsap.to(g, { yPercent: -6, ease: "none",
-            scrollTrigger: { trigger: g.closest(".iso"), start: "top bottom", end: "bottom top", scrub: 0.8 } });
-        });
-      }
-
-      var coverImg = document.querySelector(".cover img");
+      var coverImg = document.querySelector(".cover .shotwrap img");
       if (coverImg) {
         gsap.set(coverImg, { willChange: "transform" });
-        gsap.fromTo(coverImg, { scale: 1.1 }, {
+        gsap.fromTo(coverImg, { scale: 1.08 }, {
           scale: 1, ease: "none",
           scrollTrigger: { trigger: coverImg.closest(".cover"), start: "top bottom", end: "center center", scrub: 0.9 }
-        });
-      }
-
-      if (matchMedia("(pointer:fine)").matches) {
-        document.querySelectorAll(".fcard").forEach(function (card) {
-          var raf = 0, rx = 0, ry = 0;
-          card.addEventListener("pointermove", function (e) {
-            var r = card.getBoundingClientRect();
-            rx = ((e.clientX - r.left) / r.width - 0.5) * 5;
-            ry = ((e.clientY - r.top) / r.height - 0.5) * -5;
-            if (!raf) raf = requestAnimationFrame(function () { raf = 0; card.style.transform = "perspective(1000px) rotateY(" + rx.toFixed(2) + "deg) rotateX(" + ry.toFixed(2) + "deg)"; });
-          });
-          card.addEventListener("pointerleave", function () { card.style.transform = ""; });
         });
       }
 
