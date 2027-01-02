@@ -159,6 +159,15 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 #prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;z-index:95}
 .avail{position:absolute;left:var(--pad);bottom:30px;z-index:3;display:flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:500}
 .avail i{width:8px;height:8px;border-radius:50%;background:#2fb344;box-shadow:0 0 0 0 #2fb34488;animation:pl 2s infinite}
+.avail svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.5}
+.avail ellipse{animation:gl 3s linear infinite}.avail .m2{animation-delay:-1.5s}
+@keyframes gl{0%{rx:10px}50%{rx:0px}100%{rx:10px}}
+.avail .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.avail .fl{display:block;height:26px;overflow:hidden;background:var(--ink);color:#fff;border-radius:99px;padding:0 12px;text-align:center}
+.avail .fl>span{display:block;animation:fl 7.5s cubic-bezier(.7,0,.2,1) infinite}
+.avail .fl b{display:block;font-weight:500;line-height:26px}
+@keyframes fl{0%,27%{transform:translateY(0)}33%,60%{transform:translateY(-26px)}66%,93%{transform:translateY(-52px)}100%{transform:translateY(-78px)}}
+@media(prefers-reduced-motion:reduce){.avail ellipse,.avail i{animation:none}.avail .fl>span{display:none}.avail .fl::after{content:"India \0026  worldwide";display:block;line-height:26px}}
 @keyframes pl{70%{box-shadow:0 0 0 9px #2fb34400}100%{box-shadow:0 0 0 0 #2fb34400}}
 .hero .rt{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;line-height:1.7}
 .idx{position:absolute;left:var(--pad);top:14px;color:var(--g);z-index:3}
@@ -191,10 +200,10 @@ footer{display:flex;justify-content:space-between;padding:20px var(--pad);font-s
 <section class="hero"><div class="mq" aria-hidden="true"><span>Anjali Pal<i></i>UX Design<i></i>Design Systems<i></i>Product Thinking<i></i></span><span>Anjali Pal<i></i>UX Design<i></i>Design Systems<i></i>Product Thinking<i></i></span></div>
  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden">Anjali Pal, UX designer in Indore</h1>
  <div class="sq" id="sq"><div class="cu" id="cu"><div class="slot f f1" data-img="images/portrait.jpg" data-pos="50% 32%" data-l="Anjali Pal"></div><div class="slot f f2" data-img="images/film-still-1.jpg"></div><div class="slot f f3" data-img="images/film-bts-4.jpg" data-pos="50% 50%" data-l="Anjali on set"></div><div class="slot f f4" data-img="images/film-still-2.jpg"></div><div class="slot f f5" data-img="images/film-bts-1.jpg" data-pos="66% 50%" data-l="Anjali on set"></div><div class="slot f f6" data-img="images/film-bts-2.jpg" data-pos="60% 50%" data-l="Anjali shooting"></div></div></div>
- <div class="avail"><i></i>Open to roles &middot; Bangalore or remote</div><div class="rt">UX design<br>Design systems<br>Web and mobile</div><div class="scr">Scroll down <b>&darr;</b></div></section>
+ <div class="avail"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><ellipse cx="12" cy="12" rx="10" ry="10"/><ellipse class="m2" cx="12" cy="12" rx="10" ry="10"/></svg><span class="sr">Open to roles in India and remote worldwide</span><span aria-hidden="true">Open to roles</span><span class="fl" aria-hidden="true"><span><b>in India</b><b>remote</b><b>worldwide</b><b>in India</b></span></span><i></i></div><div class="rt">UX design<br>Design systems<br>Web and mobile</div><div class="scr">Scroll down <b>&darr;</b></div></section>
 
 <section class="about pad"><div class="abl"><div class="lab">About</div><img class="abp rv" src="images/portrait.jpg" alt="Anjali Pal"></div>
- <div class="rv"><p><b>I&rsquo;m Anjali Pal, a UX designer who makes complex products easy to use.</b> At Techdome Solutions I designed healthcare, marketplace and AI products: multi-role workflows, dashboards and the design systems behind them. I&rsquo;m looking for a UX role in Bangalore or remote.</p>
+ <div class="rv"><p><b>I&rsquo;m Anjali Pal, a UX designer who makes complex products easy to use.</b> At Techdome Solutions I designed healthcare, marketplace and AI products: multi-role workflows, dashboards and the design systems behind them. I&rsquo;m looking for a UX role in India, or remote anywhere in the world.</p>
  <div class="facts st"><div><b>3.5+</b><span>years designing</span></div><div><b>14</b><span>projects</span></div><div><b>10K+</b><span>app downloads</span></div></div></div></section>
 
 <span id="projects"></span>
